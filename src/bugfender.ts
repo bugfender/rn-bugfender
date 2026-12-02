@@ -442,10 +442,14 @@ class BugfenderClass implements BugfenderFacade {
 
     const emitter = new NativeEventEmitter(NativeModules.RnBugfender);
     emitter.addListener(OBFUSCATE_REQUEST_EVENT, (event) => {
-      this.handleObfuscateRequest(event);
+      this.handleObfuscateRequest(
+        event as Parameters<BugfenderClass['handleObfuscateRequest']>[0]
+      );
     });
     emitter.addListener(OBFUSCATE_RESPONSE_EVENT, (event) => {
-      this.handleObfuscateResponse(event);
+      this.handleObfuscateResponse(
+        event as Parameters<BugfenderClass['handleObfuscateResponse']>[0]
+      );
     });
   }
 

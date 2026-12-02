@@ -1,6 +1,5 @@
-import type { TurboModule } from 'react-native/Libraries/TurboModule/RCTExport';
+import type { CodegenTypes, TurboModule } from 'react-native';
 import { TurboModuleRegistry } from 'react-native';
-import type { Float, Int32 } from 'react-native/Libraries/Types/CodegenTypes';
 
 export interface Spec extends TurboModule {
   activateLogger(key: string): void;
@@ -17,8 +16,8 @@ export interface Spec extends TurboModule {
   enableUIEventLogging(): void;
   setDeviceBoolean(deviceKey: string, boolValue: boolean): void;
   setDeviceString(deviceKey: string, stringValue: string): void;
-  setDeviceInteger(deviceKey: string, intValue: Int32): void;
-  setDeviceFloat(deviceKey: string, floatValue: Float): void;
+  setDeviceInteger(deviceKey: string, intValue: CodegenTypes.Int32): void;
+  setDeviceFloat(deviceKey: string, floatValue: CodegenTypes.Float): void;
   info(tag: string, text: string): void;
   trace(tag: string, text: string): void;
   fatal(tag: string, text: string): void;
@@ -26,10 +25,10 @@ export interface Spec extends TurboModule {
   warning(tag: string, text: string): void;
   error(tag: string, text: string): void;
   log(
-    lineNumber: Int32,
+    lineNumber: CodegenTypes.Int32,
     method: string,
     file: string,
-    logLevel: Int32,
+    logLevel: CodegenTypes.Int32,
     tag: string,
     message: string
   ): void;
@@ -45,12 +44,12 @@ export interface Spec extends TurboModule {
     allowlist: ReadonlyArray<string> | null,
     denylist: ReadonlyArray<string> | null
   ): void;
-  setNetworkLoggingMaxRequestsPerMinute(count: Int32): void;
+  setNetworkLoggingMaxRequestsPerMinute(count: CodegenTypes.Int32): void;
   setNetworkLoggingRequestObfuscationHandlerEnabled(enabled: boolean): void;
   setNetworkLoggingResponseObfuscationHandlerEnabled(enabled: boolean): void;
   completeNetworkObfuscation(requestId: string, result: Object): void;
   addListener(eventName: string): void;
-  removeListeners(count: Int32): void;
+  removeListeners(count: CodegenTypes.Int32): void;
 }
 
 export default TurboModuleRegistry.get<Spec>('RnBugfender') as Spec | null;
