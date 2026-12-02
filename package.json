@@ -57,8 +57,8 @@
     "registry": "https://registry.npmjs.org/"
   },
   "dependencies": {
-    "@bugfender/common": "^1.0.0",
-    "@bugfender/sdk": "^4.0.1"
+    "@bugfender/common": "^2.1.0",
+    "@bugfender/sdk": "^4.1.0"
   },
   "devDependencies": {
     "@commitlint/config-conventional": "^17.2.0",
@@ -84,8 +84,8 @@
     "typescript": "^5.8.3"
   },
   "peerDependencies": {
-    "@bugfender/common": "^1.0.0",
-    "@bugfender/sdk": "^4.0.1",
+    "@bugfender/common": "^2.1.0",
+    "@bugfender/sdk": "^4.1.0",
     "react": "*",
     "react-native": "*"
   },
