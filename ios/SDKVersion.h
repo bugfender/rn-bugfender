@@ -6,6 +6,6 @@
 #ifndef SDK_VERSION_H
 #define SDK_VERSION_H
 
-static const int SDK_VERSION = 20261201;
+static const int SDK_VERSION = 20261202;
 
 #endif /* SDK_VERSION_H */
